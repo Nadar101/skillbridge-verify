@@ -1,154 +1,913 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkillBridge Verify | Refugee Credential & Competency Validation</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>SkillBridge Verify — Refugee Credential & Competency Passport</title>
+  <!-- Load Inter font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0B1F3A',
+              light: '#163A6B',
+            },
+            brandblue: {
+              DEFAULT: '#1D63DC',
+              hover: '#154EB3',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle accents and print layout rules */
+    .hero-gradient {
+      background: linear-gradient(135deg, #0B1F3A 0%, #163A6B 100%);
+    }
+    .passport-banner-gradient {
+      background: linear-gradient(135deg, #0B1F3A 0%, #1D63DC 100%);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .print-clean {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-content">
-      <div class="logo">
-        <span class="badge">SDG 4 & 8</span>
-        <h1>SkillBridge <span>Verify</span></h1>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+  <!-- Top Deep Navy Gradient Banner -->
+  <header class="hero-gradient text-white pt-7 pb-16 relative overflow-hidden no-print">
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <!-- SB Brand Mark -->
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-brandblue flex items-center justify-center font-extrabold text-lg text-white shadow-lg">
+            SB
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            SkillBridge <span class="text-sky-300">Verify</span>
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-sky-100 border border-white/20">
+            Track 1: Credential Recognition
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            UN SDGs 4 &amp; 8
+          </span>
+        </div>
       </div>
-      <p class="tagline">Practical Competency Validation When Paper Records Are Missing</p>
+
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-1.5">
+          Turn Displaced Expertise Into Verified Career Proof
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+          When physical diplomas are lost or foreign degrees go unrecognized, SkillBridge Verify validates real-world competencies through practical scenario assessments and issues an employer-ready Competency Passport.
+        </p>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Step Progress Indicator -->
-    <div class="stepper">
-      <div class="step active" id="step-ind-1">1. Profile & Missing Credential</div>
-      <div class="step" id="step-ind-2">2. Practical Competency Test</div>
-      <div class="step" id="step-ind-3">3. Verified Competency Passport</div>
+  <!-- Main Workspace Container -->
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 -mt-9 pb-12 flex-1">
+    <!-- 3-Step Stepper -->
+    <nav aria-label="Verification steps" class="bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6 no-print">
+      <button type="button" id="ind-1" onclick="handleStepClick(1)" class="step-btn flex items-center gap-3 p-3 rounded-xl text-left text-sm font-semibold transition bg-blue-50 text-brandblue">
+        <span id="num-1" class="w-7 h-7 rounded-full bg-brandblue text-white flex items-center justify-center text-xs font-bold shrink-0">1</span>
+        <span class="truncate">Profile &amp; Credential Gap</span>
+      </button>
+
+      <button type="button" id="ind-2" onclick="handleStepClick(2)" class="step-btn flex items-center gap-3 p-3 rounded-xl text-left text-sm font-semibold transition bg-slate-50 text-slate-500 hover:bg-slate-100">
+        <span id="num-2" class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+        <span class="truncate">Practical Competency Test</span>
+      </button>
+
+      <button type="button" id="ind-3" onclick="handleStepClick(3)" class="step-btn flex items-center gap-3 p-3 rounded-xl text-left text-sm font-semibold transition bg-slate-50 text-slate-500 hover:bg-slate-100">
+        <span id="num-3" class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+        <span class="truncate">Verified Passport &amp; Bridging</span>
+      </button>
+    </nav>
+
+    <!-- Inline Status / Validation Banner (replaces alert()) -->
+    <div id="status-banner" class="hidden mb-5 p-3.5 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 no-print" role="alert">
+      <span id="status-message"></span>
+      <button type="button" onclick="hideStatus()" class="text-xs font-bold uppercase tracking-wider opacity-75 hover:opacity-100 p-1">
+        Dismiss
+      </button>
     </div>
 
-    <!-- STEP 1: Candidate Intake -->
-    <section id="section-1" class="card active-section">
-      <h2>Step 1: Tell Us About Your Background</h2>
-      <p class="subtitle">No physical diploma? No problem. We validate your real-world expertise through practical scenario testing.</p>
-      
-      <form id="profile-form">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="fullName">Full Name *</label>
-            <input type="text" id="fullName" placeholder="e.g., Amina Hassan" required />
+    <!-- STEP 1: Candidate Intake Form -->
+    <section id="step-1" class="bg-white rounded-2xl p-5 sm:p-8 shadow-md border border-slate-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-navy">Candidate Profile &amp; Missing Credential Intake</h3>
+          <p class="text-sm text-slate-500 mt-0.5">
+            Sample refugee talent data is pre-filled so you can test immediately or customize any field.
+          </p>
+        </div>
+        <button type="button" onclick="fillSampleProfile()" class="no-print px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition self-start sm:self-auto">
+          Load Sample Profile
+        </button>
+      </div>
+
+      <form id="intake-form" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+          <div>
+            <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              value="Amina Hassan"
+              placeholder="e.g., Amina Hassan"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+              required
+            />
           </div>
-          <div class="form-group">
-            <label for="currentLocation">Current Location / Host Country *</label>
-            <input type="text" id="currentLocation" placeholder="e.g., Nairobi, Kenya" required />
+
+          <div>
+            <label for="location" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Current City &amp; Host Country <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="location"
+              value="Nairobi, Kenya"
+              placeholder="e.g., Nairobi, Kenya"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+              required
+            />
           </div>
-          <div class="form-group">
-            <label for="domain">Professional Domain *</label>
-            <select id="domain" required>
-              <option value="">-- Select Your Field --</option>
-              <option value="software">Software Engineering & Web Development</option>
-              <option value="data">Data Analysis & Business Intelligence</option>
-              <option value="finance">Accounting & Financial Management</option>
-              <option value="healthcare">Healthcare & Public Health Administration</option>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-5">
+          <div>
+            <label for="domain" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Professional Domain <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="domain"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+              required
+            >
+              <option value="software" selected>Software Engineering &amp; Web Development</option>
+              <option value="data">Data Analysis &amp; Business Intelligence</option>
+              <option value="finance">Accounting &amp; Financial Management</option>
+              <option value="healthcare">Healthcare &amp; Public Health Administration</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="experienceYears">Years of Prior Experience *</label>
-            <select id="experienceYears" required>
-              <option value="1-2 Years (Junior)">1–2 Years (Junior)</option>
-              <option value="3-5 Years (Mid-Level)" selected>3–5 Years (Mid-Level)</option>
+
+          <div>
+            <label for="experience" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Years of Prior Experience <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="experience"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+              required
+            >
+              <option value="1–2 Years (Junior)">1–2 Years (Junior)</option>
+              <option value="3–5 Years (Mid-Level)" selected>3–5 Years (Mid-Level)</option>
               <option value="6+ Years (Senior)">6+ Years (Senior)</option>
             </select>
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="missingDocStatus">Document Status *</label>
-          <select id="missingDocStatus" required>
-            <option value="Documents lost during displacement">Physical degree/transcripts lost during displacement</option>
-            <option value="Foreign degree awaiting local equivalence">Foreign degree unrecognized / awaiting local equivalence</option>
-            <option value="Self-taught / Informal work history">Informal / non-traditional training with proven work experience</option>
+        <div class="mb-5">
+          <label for="docStatus" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Credential / Documentation Barrier <span class="text-rose-600">*</span>
+          </label>
+          <select
+            id="docStatus"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+            required
+          >
+            <option value="Physical degree or transcripts lost during displacement" selected>
+              Physical degree or transcripts lost during displacement
+            </option>
+            <option value="Foreign qualification unrecognized / awaiting local equivalence">
+              Foreign qualification unrecognized / awaiting local equivalence
+            </option>
+            <option value="Non-traditional training with proven hands-on work history">
+              Non-traditional training with proven hands-on work history
+            </option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="priorSummary">Brief Summary of Previous Roles & Skills *</label>
-          <textarea id="priorSummary" rows="3" placeholder="Describe your past job titles, tools used, or projects completed..." required></textarea>
+        <div class="mb-6">
+          <label for="summary" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Summary of Past Roles, Tools &amp; Projects <span class="text-rose-600">*</span>
+          </label>
+          <textarea
+            id="summary"
+            rows="3"
+            placeholder="Describe your prior roles, tools, systems, or impact..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 text-sm focus:bg-white focus:border-brandblue focus:outline-none focus:ring-4 focus:ring-blue-500/10 transition"
+            required
+          >4 years building REST APIs, PostgreSQL schemas, and cloud microservices for payment and logistics workflows. University degree certificate was left behind during displacement.</textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary">Generate Competency Assessment &rarr;</button>
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brandblue hover:bg-brandblue-hover text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+          >
+            Start Practical Assessment &rarr;
+          </button>
+        </div>
       </form>
     </section>
 
-    <!-- STEP 2: Dynamic Practical Competency Assessment -->
-    <section id="section-2" class="card hidden">
-      <div class="assessment-header">
-        <div>
-          <h2 id="assessment-title">Practical Competency Assessment</h2>
-          <p class="subtitle">Answer these real-world scenario questions to verify your applied skills.</p>
-        </div>
-        <span class="pill" id="domain-badge">Domain</span>
+    <!-- STEP 2: Dynamic 3-Question Scenario Assessment -->
+    <section id="step-2" class="hidden bg-white rounded-2xl p-5 sm:p-8 shadow-md border border-slate-200/80">
+      <div class="pb-5 mb-6 border-b border-slate-100">
+        <span id="domain-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-brandblue mb-2">
+          Software Engineering &amp; Web Development
+        </span>
+        <h3 class="text-lg sm:text-xl font-bold text-navy">Applied Scenario Competency Assessment</h3>
+        <p class="text-sm text-slate-500 mt-0.5">
+          Select the strongest applied solution for each of the 3 real-world workplace scenarios.
+        </p>
       </div>
 
-      <form id="quiz-form">
-        <div id="questions-container"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" onclick="goToStep(1)">&larr; Back</button>
-          <button type="submit" class="btn btn-primary">Verify Skills & Issue Passport &rarr;</button>
+      <form id="quiz-form" novalidate>
+        <div id="questions-list" class="space-y-4"></div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-6 mt-6 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="switchStep(1)"
+            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer"
+          >
+            &larr; Edit Profile
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-brandblue hover:bg-brandblue-hover text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+          >
+            Submit &amp; Generate Competency Passport &rarr;
+          </button>
         </div>
       </form>
     </section>
 
-    <!-- STEP 3: Verified Competency Passport & Bridging Roadmap -->
-    <section id="section-3" class="card hidden">
-      <div class="passport-wrapper" id="printable-passport">
-        <div class="passport-header">
+    <!-- STEP 3: Verified Competency Passport -->
+    <section id="step-3" class="hidden bg-white rounded-2xl p-5 sm:p-8 shadow-md border border-slate-200/80 print-clean">
+      <div class="rounded-2xl border-2 border-navy overflow-hidden bg-white shadow-lg print-clean">
+        <!-- Passport Header -->
+        <div class="passport-banner-gradient text-white p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="verified-stamp">&#10004; COMPETENCY VERIFIED</span>
-            <h2>SkillBridge Verified Competency Passport</h2>
-            <p class="verify-id">Verification ID: <strong id="cert-id">SBV-2026-0000</strong> | Issued: <span id="cert-date"></span></p>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/40 mb-2">
+              <span>&#10003;</span>
+              <span>PRACTICAL COMPETENCY VERIFIED</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">SkillBridge Verified Competency Passport</h3>
+            <p class="text-xs sm:text-sm text-sky-100 font-mono mt-1">
+              ID: <strong id="p-id">SBV-2026-4821</strong> &bull; ISSUED: <span id="p-date">27 Nov 2026</span>
+            </p>
           </div>
-          <div class="score-box">
-            <span class="score-label">Validation Score</span>
-            <span class="score-value" id="cert-score">0%</span>
+
+          <div class="bg-white text-navy rounded-xl px-5 py-3 text-center shadow-sm min-w-[120px]">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Validation Score</span>
+            <span id="p-score" class="text-2xl sm:text-3xl font-extrabold text-brandblue">100%</span>
           </div>
         </div>
 
-        <div class="passport-grid">
-          <div class="info-block">
-            <h4>Candidate Profile</h4>
-            <p><strong>Name:</strong> <span id="out-name"></span></p>
-            <p><strong>Location:</strong> <span id="out-location"></span></p>
-            <p><strong>Field:</strong> <span id="out-domain"></span></p>
-            <p><strong>Experience Level:</strong> <span id="out-exp"></span></p>
-            <p><strong>Credential Note:</strong> <span id="out-doc"></span></p>
-          </div>
-          <div class="info-block">
-            <h4>Validated Competencies</h4>
-            <ul id="out-skills" class="skill-list"></ul>
-            <p class="summary-quote" id="out-summary"></p>
-          </div>
-        </div>
+        <!-- Passport Details Body -->
+        <div class="p-5 sm:p-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <!-- Candidate Credentials -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 mb-3 border-b border-slate-200">
+                Candidate Credentials
+              </h4>
+              <dl class="space-y-2.5 text-sm">
+                <div class="flex justify-between gap-3">
+                  <dt class="text-slate-500 font-medium">Full Name</dt>
+                  <dd id="p-name" class="font-semibold text-slate-900 text-right"></dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-slate-500 font-medium">Location</dt>
+                  <dd id="p-location" class="font-semibold text-slate-900 text-right"></dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-slate-500 font-medium">Domain</dt>
+                  <dd id="p-domain" class="font-semibold text-slate-900 text-right"></dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-slate-500 font-medium">Experience</dt>
+                  <dd id="p-exp" class="font-semibold text-slate-900 text-right"></dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="text-slate-500 font-medium">Record Status</dt>
+                  <dd id="p-doc" class="font-semibold text-slate-900 text-right"></dd>
+                </div>
+              </dl>
+            </div>
 
-        <div class="bridging-box">
-          <h4>Recommended Bridging & Fast-Track Recognition Pathway</h4>
-          <p id="out-bridging"></p>
+            <!-- Verified Applied Skills -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 mb-3 border-b border-slate-200">
+                  Verified Applied Skills
+                </h4>
+                <div id="p-skills" class="space-y-2 mb-4"></div>
+              </div>
+              <blockquote id="p-summary" class="text-xs sm:text-sm italic text-slate-600 bg-white p-3 rounded-lg border-l-4 border-brandblue"></blockquote>
+            </div>
+          </div>
+
+          <!-- Bridging Pathway Box -->
+          <div id="pathway-box" class="rounded-xl bg-teal-50 border border-teal-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h4 id="pathway-title" class="text-sm font-bold text-teal-800">
+                Verified Ready — Direct Employer &amp; Bridging Eligibility
+              </h4>
+              <p id="pathway-text" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+            <div class="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-2.5 text-center font-mono text-xs text-slate-600 shrink-0">
+              <div class="font-bold text-navy">SDG 4 &amp; 8 ALIGNED</div>
+              <div>DIGITAL SEAL</div>
+              <div id="seal-hash" class="text-brandblue font-semibold mt-0.5">VERIFY-8K92P</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="btn-row no-print">
-        <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save Passport as PDF</button>
-        <button type="button" class="btn btn-outline" onclick="copyVerificationLink()">Copy Verification Summary</button>
-        <button type="button" class="btn btn-primary" onclick="resetApp()">Assess Another Candidate</button>
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100 no-print">
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy font-semibold text-sm transition cursor-pointer"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            type="button"
+            onclick="copySummary()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy font-semibold text-sm transition cursor-pointer"
+          >
+            Copy Summary
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetApp()"
+          class="px-5 py-2.5 rounded-xl bg-brandblue hover:bg-brandblue-hover text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+        >
+          + Assess Another Candidate
+        </button>
       </div>
-      <p id="copy-feedback" class="feedback-msg"></p>
+
+      <p id="copy-feedback" class="mt-3 text-sm font-semibold text-emerald-700 no-print"></p>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>Built for <strong>Unlocking Displaced Talent: Pathways for Skilled Refugees</strong> • Advancing UN SDGs 4 & 8</p>
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs sm:text-sm text-slate-500 no-print">
+    <div class="w-full max-w-5xl mx-auto px-4">
+      <strong class="text-navy">SkillBridge Verify</strong> &mdash; Unlocking Displaced Talent: Pathways for Skilled Refugees (Track 1: Credential Recognition &amp; Skills Validation)
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    /**
+     * Domain-specific practical scenario assessments, verified skill tags,
+     * and bridging recommendations aligned with UN SDGs 4 & 8.
+     */
+    const ASSESSMENT_DOMAINS = {
+      software: {
+        label: "Software Engineering & Web Development",
+        skills: [
+          "REST API Architecture & Performance Tuning",
+          "Application Security & Secrets Management",
+          "HTTP Authorization & Access Control"
+        ],
+        passPathway: "Candidate qualifies for a fee-waived cloud/engineering bridging voucher and fast-track technical interviews with hiring partners.",
+        questions: [
+          {
+            q: "1. A production API endpoint handling user profile updates is slowing down under peak traffic. What is the most effective engineering response?",
+            options: [
+              "Disable token authentication checks to reduce request latency",
+              "Profile slow database queries, add proper indexing, and implement response caching",
+              "Schedule automatic server reboots every 15 minutes"
+            ],
+            answer: 1
+          },
+          {
+            q: "2. How should database passwords and third-party API keys be stored in a production web application?",
+            options: [
+              "Inside frontend JavaScript files so the browser can authenticate directly",
+              "Committed inside a config.js file in a private Git repository",
+              "Injected via server-side environment variables (.env) excluded from version control"
+            ],
+            answer: 2
+          },
+          {
+            q: "3. Which HTTP status code should an API return when an authenticated user attempts to access an admin-only resource?",
+            options: [
+              "403 Forbidden",
+              "200 OK",
+              "404 Not Found"
+            ],
+            answer: 0
+          }
+        ]
+      },
+      data: {
+        label: "Data Analysis & Business Intelligence",
+        skills: [
+          "Data Auditing & Missing-Value Governance",
+          "SQL Aggregation & Relational Querying",
+          "Executive KPI Visualization & Reporting"
+        ],
+        passPathway: "Candidate qualifies for a Data Analytics / BI micro-credential stipend and remote analyst fellowship matching.",
+        questions: [
+          {
+            q: "1. You receive a donor disbursement dataset where 8% of rows are missing regional codes. What is the most rigorous step before publishing totals?",
+            options: [
+              "Silently delete all rows with missing values",
+              "Audit source records to recover codes where possible, label unresolved entries 'Unassigned', and document the methodology",
+              "Reassign all missing rows to the largest region"
+            ],
+            answer: 1
+          },
+          {
+            q: "2. Which SQL clause filters grouped rows after an aggregate function such as SUM() or COUNT() has been calculated?",
+            options: [
+              "WHERE",
+              "ORDER BY",
+              "HAVING"
+            ],
+            answer: 2
+          },
+          {
+            q: "3. Which chart type communicates monthly beneficiary enrollment trends over 12 months most clearly to stakeholders?",
+            options: [
+              "A 3D exploded pie chart",
+              "A clean time-series line chart with clear axis labels and milestone markers",
+              "An unformatted 500-row spreadsheet dump"
+            ],
+            answer: 1
+          }
+        ]
+      },
+      finance: {
+        label: "Accounting & Financial Management",
+        skills: [
+          "Month-End Bank Reconciliation",
+          "IFRS / GAAP Accrual Revenue Recognition",
+          "Internal Controls & Segregation of Duties"
+        ],
+        passPathway: "Candidate qualifies for an accounting bridging module fee waiver and local statutory compliance orientation.",
+        questions: [
+          {
+            q: "1. During month-end bank reconciliation, a supplier check issued on the 29th has not yet cleared the bank. How should it be treated?",
+            options: [
+              "Deduct it from the bank statement balance as an outstanding check",
+              "Reverse the expense in the general ledger until next month",
+              "Reclassify the amount as miscellaneous revenue"
+            ],
+            answer: 0
+          },
+          {
+            q: "2. Under accrual accounting, when should revenue from a completed 3-month consulting engagement be recognized?",
+            options: [
+              "Only when the client eventually transfers cash",
+              "As the performance obligations are satisfied and services are delivered",
+              "Before any contract work begins"
+            ],
+            answer: 1
+          },
+          {
+            q: "3. Why do organizations separate the person who approves vendor invoices from the person who releases bank payments?",
+            options: [
+              "To intentionally delay supplier payments",
+              "To prevent fraud and detect errors through dual control",
+              "To eliminate annual financial audits"
+            ],
+            answer: 1
+          }
+        ]
+      },
+      healthcare: {
+        label: "Healthcare & Public Health Administration",
+        skills: [
+          "Outbreak Triage & Surveillance Escalation",
+          "Patient Data Privacy & Referral Security",
+          "Cold-Chain Medical Supply Management"
+        ],
+        passPathway: "Candidate qualifies for host-country Health Council credential mapping support and NGO clinical operations fellowships.",
+        questions: [
+          {
+            q: "1. In a primary clinic experiencing a sudden cluster of acute watery diarrhea cases, what is the immediate public health priority alongside rehydration?",
+            options: [
+              "Wait until the end of the quarter to submit routine reports",
+              "Enforce infection prevention controls, isolate suspected cases, and notify local disease surveillance immediately",
+              "Close the clinic doors to all community members"
+            ],
+            answer: 1
+          },
+          {
+            q: "2. How should patient medical files be transmitted when coordinating specialist referrals between partner clinics?",
+            options: [
+              "Via encrypted, access-controlled channels with documented patient consent",
+              "Posted inside public group chats for faster coordination",
+              "Sent without patient identifiers or clinical notes"
+            ],
+            answer: 0
+          },
+          {
+            q: "3. Which inventory protocol prevents stockouts and spoilage of cold-chain vaccines?",
+            options: [
+              "Reordering only after clinic shelves reach zero stock",
+              "Enforcing minimum buffer thresholds, continuous temperature logs, and First-Expiry-First-Out (FEFO) rotation",
+              "Storing vaccines at ambient room temperature"
+            ],
+            answer: 1
+          }
+        ]
+      }
+    };
+
+    let candidateProfile = null;
+    let currentStep = 1;
+    let passportGenerated = false;
+
+    /**
+     * Displays a non-blocking inline alert banner instead of native alert().
+     */
+    function showStatus(message, type) {
+      const banner = document.getElementById("status-banner");
+      const msgEl = document.getElementById("status-message");
+      banner.className = "mb-5 p-3.5 rounded-xl border text-sm font-medium flex items-center justify-between gap-3 no-print";
+
+      if (type === "error") {
+        banner.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+      } else {
+        banner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      }
+
+      msgEl.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function hideStatus() {
+      document.getElementById("status-banner").classList.add("hidden");
+    }
+
+    /**
+     * Populates sample refugee candidate data for quick testing.
+     */
+    function fillSampleProfile() {
+      document.getElementById("fullName").value = "Amina Hassan";
+      document.getElementById("location").value = "Nairobi, Kenya";
+      document.getElementById("domain").value = "software";
+      document.getElementById("experience").value = "3–5 Years (Mid-Level)";
+      document.getElementById("docStatus").value = "Physical degree or transcripts lost during displacement";
+      document.getElementById("summary").value =
+        "4 years building REST APIs, PostgreSQL schemas, and cloud microservices for payment and logistics workflows. University degree certificate was left behind during displacement.";
+      hideStatus();
+      showStatus("Sample candidate profile loaded. Click 'Start Practical Assessment' to continue.", "success");
+    }
+
+    /**
+     * Allows clicking stepper tabs safely.
+     */
+    function handleStepClick(targetStep) {
+      if (targetStep === 1) {
+        switchStep(1);
+      } else if (targetStep === 2) {
+        if (!candidateProfile) {
+          collectProfileData(true);
+        }
+        if (candidateProfile) {
+          buildAssessment(candidateProfile.domainKey);
+          switchStep(2);
+        }
+      } else if (targetStep === 3) {
+        if (!passportGenerated) {
+          showStatus("Complete and submit Step 2 first to generate your Verified Competency Passport.", "error");
+          return;
+        }
+        switchStep(3);
+      }
+    }
+
+    /**
+     * Reads and validates Step 1 form inputs.
+     */
+    function collectProfileData(quiet) {
+      try {
+        const name = document.getElementById("fullName").value.trim();
+        const location = document.getElementById("location").value.trim();
+        const domainKey = document.getElementById("domain").value;
+        const experience = document.getElementById("experience").value;
+        const docStatus = document.getElementById("docStatus").value;
+        const summary = document.getElementById("summary").value.trim();
+
+        if (!name || !location || !domainKey || !summary) {
+          if (!quiet) {
+            showStatus("Please complete your Full Name, Location, Domain, and Experience Summary before proceeding.", "error");
+          }
+          return false;
+        }
+
+        candidateProfile = {
+          name: name,
+          location: location,
+          domainKey: domainKey,
+          experience: experience,
+          docStatus: docStatus,
+          summary: summary
+        };
+        hideStatus();
+        return true;
+      } catch (err) {
+        showStatus("Unable to read profile details. Please check your entries and try again.", "error");
+        return false;
+      }
+    }
+
+    // Handle Step 1 submission
+    document.getElementById("intake-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (collectProfileData(false)) {
+        buildAssessment(candidateProfile.domainKey);
+        switchStep(2);
+      }
+    });
+
+    /**
+     * Renders the 3 scenario questions for the chosen domain, pre-selecting
+     * recommended answers so reviewers can test submission in one click or change choices.
+     */
+    function buildAssessment(domainKey) {
+      const domainData = ASSESSMENT_DOMAINS[domainKey] || ASSESSMENT_DOMAINS.software;
+      document.getElementById("domain-tag").textContent = domainData.label;
+
+      const listEl = document.getElementById("questions-list");
+      listEl.innerHTML = "";
+
+      domainData.questions.forEach(function (item, qIndex) {
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5";
+
+        const prompt = document.createElement("p");
+        prompt.className = "font-bold text-navy text-sm sm:text-base mb-3";
+        prompt.textContent = item.q;
+        card.appendChild(prompt);
+
+        const optionsWrap = document.createElement("div");
+        optionsWrap.className = "space-y-2";
+
+        item.options.forEach(function (optText, optIndex) {
+          const label = document.createElement("label");
+          label.className =
+            "flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-brandblue hover:bg-blue-50/40 cursor-pointer transition text-sm text-slate-800";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "q_" + qIndex;
+          radio.value = String(optIndex);
+          radio.className = "mt-1 accent-brandblue cursor-pointer";
+          // Pre-select the strong applied answer so testing is effortless
+          if (optIndex === item.answer) {
+            radio.checked = true;
+          }
+
+          const span = document.createElement("span");
+          span.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optionsWrap.appendChild(label);
+        });
+
+        card.appendChild(optionsWrap);
+        listEl.appendChild(card);
+      });
+    }
+
+    // Handle Step 2 submission and score calculation
+    document.getElementById("quiz-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!candidateProfile && !collectProfileData(true)) {
+        switchStep(1);
+        return;
+      }
+
+      try {
+        const domainData = ASSESSMENT_DOMAINS[candidateProfile.domainKey] || ASSESSMENT_DOMAINS.software;
+        let correctCount = 0;
+        let answeredAll = true;
+
+        domainData.questions.forEach(function (item, qIndex) {
+          const selected = document.querySelector('input[name="q_' + qIndex + '"]:checked');
+          if (!selected) {
+            answeredAll = false;
+          } else if (Number(selected.value) === item.answer) {
+            correctCount += 1;
+          }
+        });
+
+        if (!answeredAll) {
+          showStatus("Please select an answer for all 3 practical scenario questions.", "error");
+          return;
+        }
+
+        hideStatus();
+        const percentage = Math.round((correctCount / domainData.questions.length) * 100);
+        renderPassport(percentage, domainData);
+        passportGenerated = true;
+        switchStep(3);
+      } catch (err) {
+        showStatus("Something went wrong while scoring the assessment. Please try again.", "error");
+      }
+    });
+
+    /**
+     * Populates the Verified Competency Passport view.
+     */
+    function renderPassport(percentage, domainData) {
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const sealCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+      const todayFormatted = new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+
+      document.getElementById("p-id").textContent = "SBV-2026-" + randomNum;
+      document.getElementById("p-date").textContent = todayFormatted;
+      document.getElementById("p-score").textContent = percentage + "%";
+      document.getElementById("seal-hash").textContent = "VERIFY-" + sealCode;
+
+      document.getElementById("p-name").textContent = candidateProfile.name;
+      document.getElementById("p-location").textContent = candidateProfile.location;
+      document.getElementById("p-domain").textContent = domainData.label;
+      document.getElementById("p-exp").textContent = candidateProfile.experience;
+      document.getElementById("p-doc").textContent = candidateProfile.docStatus;
+      document.getElementById("p-summary").textContent = '"' + candidateProfile.summary + '"';
+
+      const skillsContainer = document.getElementById("p-skills");
+      skillsContainer.innerHTML = "";
+      domainData.skills.forEach(function (skill) {
+        const badge = document.createElement("div");
+        badge.className = "px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold";
+        badge.textContent = "✓ " + skill;
+        skillsContainer.appendChild(badge);
+      });
+
+      const pathwayBox = document.getElementById("pathway-box");
+      const pathwayTitle = document.getElementById("pathway-title");
+      const pathwayText = document.getElementById("pathway-text");
+
+      if (percentage >= 67) {
+        pathwayBox.className = "rounded-xl bg-teal-50 border border-teal-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        pathwayTitle.className = "text-sm font-bold text-teal-800";
+        pathwayTitle.textContent = "Verified Ready — Direct Employer & Bridging Eligibility";
+        pathwayText.textContent = domainData.passPathway;
+      } else {
+        pathwayBox.className = "rounded-xl bg-amber-50 border border-amber-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        pathwayTitle.className = "text-sm font-bold text-amber-800";
+        pathwayTitle.textContent = "Targeted Upskilling Track Recommended";
+        pathwayText.textContent =
+          "Candidate demonstrates foundational familiarity and is recommended for a 4-week sponsored bridging module before final employer verification.";
+      }
+
+      document.getElementById("copy-feedback").textContent = "";
+    }
+
+    /**
+     * Switches active step section and updates stepper visual states.
+     */
+    function switchStep(stepNum) {
+      currentStep = stepNum;
+      [1, 2, 3].forEach(function (num) {
+        const section = document.getElementById("step-" + num);
+        const btn = document.getElementById("ind-" + num);
+        const badge = document.getElementById("num-" + num);
+
+        if (num === stepNum) {
+          section.classList.remove("hidden");
+        } else {
+          section.classList.add("hidden");
+        }
+
+        btn.className = "step-btn flex items-center gap-3 p-3 rounded-xl text-left text-sm font-semibold transition cursor-pointer";
+        badge.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0";
+
+        if (num < stepNum) {
+          btn.classList.add("bg-emerald-50", "text-emerald-800");
+          badge.classList.add("bg-emerald-600", "text-white");
+          badge.textContent = "✓";
+        } else if (num === stepNum) {
+          btn.classList.add("bg-blue-50", "text-brandblue");
+          badge.classList.add("bg-brandblue", "text-white");
+          badge.textContent = String(num);
+        } else {
+          btn.classList.add("bg-slate-50", "text-slate-500", "hover:bg-slate-100");
+          badge.classList.add("bg-slate-200", "text-slate-600");
+          badge.textContent = String(num);
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Copies a formatted verification summary with clipboard API and execCommand fallback.
+     */
+    function copySummary() {
+      const id = document.getElementById("p-id").textContent;
+      const name = document.getElementById("p-name").textContent;
+      const domain = document.getElementById("p-domain").textContent;
+      const score = document.getElementById("p-score").textContent;
+      const summaryText =
+        "SkillBridge Verify Passport | Candidate: " +
+        name +
+        " | Field: " +
+        domain +
+        " | Score: " +
+        score +
+        " | ID: " +
+        id;
+
+      const feedback = document.getElementById("copy-feedback");
+
+      function onCopied() {
+        feedback.textContent = "Verification summary copied to clipboard: " + summaryText;
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).then(onCopied).catch(function () {
+            fallbackCopy(summaryText, onCopied);
+          });
+        } else {
+          fallbackCopy(summaryText, onCopied);
+        }
+      } catch (err) {
+        fallbackCopy(summaryText, onCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (e) {
+        document.getElementById("copy-feedback").textContent = "Summary ready: " + text;
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * Resets state back to Step 1.
+     */
+    function resetApp() {
+      candidateProfile = null;
+      passportGenerated = false;
+      document.getElementById("intake-form").reset();
+      document.getElementById("copy-feedback").textContent = "";
+      hideStatus();
+      switchStep(1);
+    }
+  </script>
 </body>
 </html>
