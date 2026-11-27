@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge Verify | Refugee Credential & Competency Validation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="badge">SDG 4 & 8</span>
+        <h1>SkillBridge <span>Verify</span></h1>
+      </div>
+      <p class="tagline">Practical Competency Validation When Paper Records Are Missing</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step Progress Indicator -->
+    <div class="stepper">
+      <div class="step active" id="step-ind-1">1. Profile & Missing Credential</div>
+      <div class="step" id="step-ind-2">2. Practical Competency Test</div>
+      <div class="step" id="step-ind-3">3. Verified Competency Passport</div>
+    </div>
+
+    <!-- STEP 1: Candidate Intake -->
+    <section id="section-1" class="card active-section">
+      <h2>Step 1: Tell Us About Your Background</h2>
+      <p class="subtitle">No physical diploma? No problem. We validate your real-world expertise through practical scenario testing.</p>
+      
+      <form id="profile-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g., Amina Hassan" required />
+          </div>
+          <div class="form-group">
+            <label for="currentLocation">Current Location / Host Country *</label>
+            <input type="text" id="currentLocation" placeholder="e.g., Nairobi, Kenya" required />
+          </div>
+          <div class="form-group">
+            <label for="domain">Professional Domain *</label>
+            <select id="domain" required>
+              <option value="">-- Select Your Field --</option>
+              <option value="software">Software Engineering & Web Development</option>
+              <option value="data">Data Analysis & Business Intelligence</option>
+              <option value="finance">Accounting & Financial Management</option>
+              <option value="healthcare">Healthcare & Public Health Administration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="experienceYears">Years of Prior Experience *</label>
+            <select id="experienceYears" required>
+              <option value="1-2 Years (Junior)">1–2 Years (Junior)</option>
+              <option value="3-5 Years (Mid-Level)" selected>3–5 Years (Mid-Level)</option>
+              <option value="6+ Years (Senior)">6+ Years (Senior)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="missingDocStatus">Document Status *</label>
+          <select id="missingDocStatus" required>
+            <option value="Documents lost during displacement">Physical degree/transcripts lost during displacement</option>
+            <option value="Foreign degree awaiting local equivalence">Foreign degree unrecognized / awaiting local equivalence</option>
+            <option value="Self-taught / Informal work history">Informal / non-traditional training with proven work experience</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priorSummary">Brief Summary of Previous Roles & Skills *</label>
+          <textarea id="priorSummary" rows="3" placeholder="Describe your past job titles, tools used, or projects completed..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate Competency Assessment &rarr;</button>
+      </form>
+    </section>
+
+    <!-- STEP 2: Dynamic Practical Competency Assessment -->
+    <section id="section-2" class="card hidden">
+      <div class="assessment-header">
+        <div>
+          <h2 id="assessment-title">Practical Competency Assessment</h2>
+          <p class="subtitle">Answer these real-world scenario questions to verify your applied skills.</p>
+        </div>
+        <span class="pill" id="domain-badge">Domain</span>
+      </div>
+
+      <form id="quiz-form">
+        <div id="questions-container"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(1)">&larr; Back</button>
+          <button type="submit" class="btn btn-primary">Verify Skills & Issue Passport &rarr;</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: Verified Competency Passport & Bridging Roadmap -->
+    <section id="section-3" class="card hidden">
+      <div class="passport-wrapper" id="printable-passport">
+        <div class="passport-header">
+          <div>
+            <span class="verified-stamp">&#10004; COMPETENCY VERIFIED</span>
+            <h2>SkillBridge Verified Competency Passport</h2>
+            <p class="verify-id">Verification ID: <strong id="cert-id">SBV-2026-0000</strong> | Issued: <span id="cert-date"></span></p>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Validation Score</span>
+            <span class="score-value" id="cert-score">0%</span>
+          </div>
+        </div>
+
+        <div class="passport-grid">
+          <div class="info-block">
+            <h4>Candidate Profile</h4>
+            <p><strong>Name:</strong> <span id="out-name"></span></p>
+            <p><strong>Location:</strong> <span id="out-location"></span></p>
+            <p><strong>Field:</strong> <span id="out-domain"></span></p>
+            <p><strong>Experience Level:</strong> <span id="out-exp"></span></p>
+            <p><strong>Credential Note:</strong> <span id="out-doc"></span></p>
+          </div>
+          <div class="info-block">
+            <h4>Validated Competencies</h4>
+            <ul id="out-skills" class="skill-list"></ul>
+            <p class="summary-quote" id="out-summary"></p>
+          </div>
+        </div>
+
+        <div class="bridging-box">
+          <h4>Recommended Bridging & Fast-Track Recognition Pathway</h4>
+          <p id="out-bridging"></p>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save Passport as PDF</button>
+        <button type="button" class="btn btn-outline" onclick="copyVerificationLink()">Copy Verification Summary</button>
+        <button type="button" class="btn btn-primary" onclick="resetApp()">Assess Another Candidate</button>
+      </div>
+      <p id="copy-feedback" class="feedback-msg"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built for <strong>Unlocking Displaced Talent: Pathways for Skilled Refugees</strong> • Advancing UN SDGs 4 & 8</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
